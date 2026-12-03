@@ -1,6 +1,5 @@
 import { NodeConnectionTypes, type INodeType, type INodeTypeDescription } from 'n8n-workflow';
-import { userDescription } from './resources/user';
-import { companyDescription } from './resources/company';
+import { staticQrCodeDescription } from './resources/staticQrCode';
 
 export class Zodqr implements INodeType {
 	description: INodeTypeDescription = {
@@ -22,7 +21,6 @@ export class Zodqr implements INodeType {
 			baseURL: 'https://zodqr-api.huongphamx.dev',
 			headers: {
 				Accept: 'application/json',
-				'Content-Type': 'application/json',
 			},
 		},
 		properties: [
@@ -33,18 +31,13 @@ export class Zodqr implements INodeType {
 				noDataExpression: true,
 				options: [
 					{
-						name: 'User',
-						value: 'user',
-					},
-					{
-						name: 'Company',
-						value: 'company',
+						name: 'Static QR Code',
+						value: 'staticQrCode',
 					},
 				],
-				default: 'user',
+				default: 'staticQrCode',
 			},
-			...userDescription,
-			...companyDescription,
+			...staticQrCodeDescription,
 		],
 	};
 }

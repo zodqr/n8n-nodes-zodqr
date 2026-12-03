@@ -1,4 +1,4 @@
-import type { ICredentialType, INodeProperties } from 'n8n-workflow';
+import type { ICredentialType, Icon, INodeProperties } from 'n8n-workflow';
 
 export class ZodqrOAuth2Api implements ICredentialType {
 	name = 'zodqrOAuth2Api';
@@ -7,8 +7,13 @@ export class ZodqrOAuth2Api implements ICredentialType {
 
 	displayName = 'Zodqr OAuth2 API';
 
+	icon: Icon = {
+		light: 'file:../nodes/Zodqr/zodqr.svg',
+		dark: 'file:../nodes/Zodqr/zodqr.dark.svg',
+	};
+
 	// Link to your community node's README
-	documentationUrl = 'https://github.com/org/-zodqr?tab=readme-ov-file#credentials';
+	documentationUrl = 'https://github.com/zodqr/n8n-nodes-zodqr?tab=readme-ov-file#credentials';
 
 	properties: INodeProperties[] = [
 		{
@@ -21,13 +26,13 @@ export class ZodqrOAuth2Api implements ICredentialType {
 			displayName: 'Authorization URL',
 			name: 'authUrl',
 			type: 'hidden',
-			default: 'https://api.example.com/oauth/authorize',
+			default: 'https://zodqr.huongphamx.dev/oauth/authorize',
 		},
 		{
 			displayName: 'Access Token URL',
 			name: 'accessTokenUrl',
 			type: 'hidden',
-			default: 'https://api.example.com/oauth/token',
+			default: 'https://zodqr-api.huongphamx.dev/v1/oauth/token',
 		},
 		{
 			displayName: 'Auth URI Query Parameters',
@@ -39,7 +44,7 @@ export class ZodqrOAuth2Api implements ICredentialType {
 			displayName: 'Scope',
 			name: 'scope',
 			type: 'hidden',
-			default: 'users:read users:write companies:read',
+			default: 'sqr:create',
 		},
 		{
 			displayName: 'Authentication',
